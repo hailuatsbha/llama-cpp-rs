@@ -37,18 +37,22 @@ pub type gguf_reader_callback_t = ::std::option::Option<
     ) -> usize,
 >;
 extern "C" {
+    #[link_name = "llama_gguf_init_empty"]
     pub fn gguf_init_empty() -> *mut gguf_context;
 }
 extern "C" {
+    #[link_name = "llama_gguf_init_from_file_ptr"]
     pub fn gguf_init_from_file_ptr(file: *mut FILE, params: gguf_init_params) -> *mut gguf_context;
 }
 extern "C" {
+    #[link_name = "llama_gguf_init_from_file"]
     pub fn gguf_init_from_file(
         fname: *const ::std::os::raw::c_char,
         params: gguf_init_params,
     ) -> *mut gguf_context;
 }
 extern "C" {
+    #[link_name = "llama_gguf_init_from_buffer"]
     pub fn gguf_init_from_buffer(
         data: *const ::std::os::raw::c_void,
         size: usize,
@@ -56,6 +60,7 @@ extern "C" {
     ) -> *mut gguf_context;
 }
 extern "C" {
+    #[link_name = "llama_gguf_init_from_callback"]
     pub fn gguf_init_from_callback(
         callback: gguf_reader_callback_t,
         userdata: *mut ::std::os::raw::c_void,
@@ -65,88 +70,114 @@ extern "C" {
     ) -> *mut gguf_context;
 }
 extern "C" {
+    #[link_name = "llama_gguf_free"]
     pub fn gguf_free(ctx: *mut gguf_context);
 }
 extern "C" {
+    #[link_name = "llama_gguf_type_name"]
     pub fn gguf_type_name(type_: gguf_type) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_version"]
     pub fn gguf_get_version(ctx: *const gguf_context) -> u32;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_alignment"]
     pub fn gguf_get_alignment(ctx: *const gguf_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_data_offset"]
     pub fn gguf_get_data_offset(ctx: *const gguf_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_n_kv"]
     pub fn gguf_get_n_kv(ctx: *const gguf_context) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_find_key"]
     pub fn gguf_find_key(ctx: *const gguf_context, key: *const ::std::os::raw::c_char) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_key"]
     pub fn gguf_get_key(ctx: *const gguf_context, key_id: i64) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_kv_type"]
     pub fn gguf_get_kv_type(ctx: *const gguf_context, key_id: i64) -> gguf_type;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_arr_type"]
     pub fn gguf_get_arr_type(ctx: *const gguf_context, key_id: i64) -> gguf_type;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_u8"]
     pub fn gguf_get_val_u8(ctx: *const gguf_context, key_id: i64) -> u8;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_i8"]
     pub fn gguf_get_val_i8(ctx: *const gguf_context, key_id: i64) -> i8;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_u16"]
     pub fn gguf_get_val_u16(ctx: *const gguf_context, key_id: i64) -> u16;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_i16"]
     pub fn gguf_get_val_i16(ctx: *const gguf_context, key_id: i64) -> i16;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_u32"]
     pub fn gguf_get_val_u32(ctx: *const gguf_context, key_id: i64) -> u32;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_i32"]
     pub fn gguf_get_val_i32(ctx: *const gguf_context, key_id: i64) -> i32;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_f32"]
     pub fn gguf_get_val_f32(ctx: *const gguf_context, key_id: i64) -> f32;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_u64"]
     pub fn gguf_get_val_u64(ctx: *const gguf_context, key_id: i64) -> u64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_i64"]
     pub fn gguf_get_val_i64(ctx: *const gguf_context, key_id: i64) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_f64"]
     pub fn gguf_get_val_f64(ctx: *const gguf_context, key_id: i64) -> f64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_bool"]
     pub fn gguf_get_val_bool(ctx: *const gguf_context, key_id: i64) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_str"]
     pub fn gguf_get_val_str(ctx: *const gguf_context, key_id: i64)
         -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_val_data"]
     pub fn gguf_get_val_data(
         ctx: *const gguf_context,
         key_id: i64,
     ) -> *const ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_arr_n"]
     pub fn gguf_get_arr_n(ctx: *const gguf_context, key_id: i64) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_arr_data"]
     pub fn gguf_get_arr_data(
         ctx: *const gguf_context,
         key_id: i64,
     ) -> *const ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_arr_str"]
     pub fn gguf_get_arr_str(
         ctx: *const gguf_context,
         key_id: i64,
@@ -154,66 +185,86 @@ extern "C" {
     ) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_n_tensors"]
     pub fn gguf_get_n_tensors(ctx: *const gguf_context) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_find_tensor"]
     pub fn gguf_find_tensor(ctx: *const gguf_context, name: *const ::std::os::raw::c_char) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_tensor_offset"]
     pub fn gguf_get_tensor_offset(ctx: *const gguf_context, tensor_id: i64) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_tensor_name"]
     pub fn gguf_get_tensor_name(
         ctx: *const gguf_context,
         tensor_id: i64,
     ) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_tensor_ne"]
     pub fn gguf_get_tensor_ne(ctx: *const gguf_context, tensor_id: i64) -> *const i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_tensor_type"]
     pub fn gguf_get_tensor_type(ctx: *const gguf_context, tensor_id: i64) -> ggml_type;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_tensor_size"]
     pub fn gguf_get_tensor_size(ctx: *const gguf_context, tensor_id: i64) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_remove_key"]
     pub fn gguf_remove_key(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_u8"]
     pub fn gguf_set_val_u8(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: u8);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_i8"]
     pub fn gguf_set_val_i8(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: i8);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_u16"]
     pub fn gguf_set_val_u16(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: u16);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_i16"]
     pub fn gguf_set_val_i16(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: i16);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_u32"]
     pub fn gguf_set_val_u32(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: u32);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_i32"]
     pub fn gguf_set_val_i32(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: i32);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_f32"]
     pub fn gguf_set_val_f32(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: f32);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_u64"]
     pub fn gguf_set_val_u64(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: u64);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_i64"]
     pub fn gguf_set_val_i64(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: i64);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_f64"]
     pub fn gguf_set_val_f64(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: f64);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_bool"]
     pub fn gguf_set_val_bool(ctx: *mut gguf_context, key: *const ::std::os::raw::c_char, val: bool);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_val_str"]
     pub fn gguf_set_val_str(
         ctx: *mut gguf_context,
         key: *const ::std::os::raw::c_char,
@@ -221,6 +272,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_arr_data"]
     pub fn gguf_set_arr_data(
         ctx: *mut gguf_context,
         key: *const ::std::os::raw::c_char,
@@ -230,6 +282,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_arr_str"]
     pub fn gguf_set_arr_str(
         ctx: *mut gguf_context,
         key: *const ::std::os::raw::c_char,
@@ -238,12 +291,15 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_kv"]
     pub fn gguf_set_kv(ctx: *mut gguf_context, src: *const gguf_context);
 }
 extern "C" {
+    #[link_name = "llama_gguf_add_tensor"]
     pub fn gguf_add_tensor(ctx: *mut gguf_context, tensor: *const ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_tensor_type"]
     pub fn gguf_set_tensor_type(
         ctx: *mut gguf_context,
         name: *const ::std::os::raw::c_char,
@@ -251,6 +307,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_gguf_set_tensor_data"]
     pub fn gguf_set_tensor_data(
         ctx: *mut gguf_context,
         name: *const ::std::os::raw::c_char,
@@ -258,6 +315,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_gguf_write_to_file_ptr"]
     pub fn gguf_write_to_file_ptr(
         ctx: *const gguf_context,
         file: *mut FILE,
@@ -265,6 +323,7 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_gguf_write_to_file"]
     pub fn gguf_write_to_file(
         ctx: *const gguf_context,
         fname: *const ::std::os::raw::c_char,
@@ -272,8 +331,10 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_meta_size"]
     pub fn gguf_get_meta_size(ctx: *const gguf_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_gguf_get_meta_data"]
     pub fn gguf_get_meta_data(ctx: *const gguf_context, data: *mut ::std::os::raw::c_void);
 }

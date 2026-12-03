@@ -5,6 +5,7 @@ use crate::*;
 pub type ggml_abort_callback_t =
     ::std::option::Option<unsafe extern "C" fn(error_message: *const ::std::os::raw::c_char)>;
 extern "C" {
+    #[link_name = "llama_ggml_set_abort_callback"]
     pub fn ggml_set_abort_callback(callback: ggml_abort_callback_t) -> ggml_abort_callback_t;
 }
 pub const GGML_STATUS_ALLOC_FAILED: ggml_status = -2;
@@ -13,19 +14,24 @@ pub const GGML_STATUS_SUCCESS: ggml_status = 0;
 pub const GGML_STATUS_ABORTED: ggml_status = 1;
 pub type ggml_status = SignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_status_to_string"]
     pub fn ggml_status_to_string(status: ggml_status) -> *const ::std::os::raw::c_char;
 }
 pub type ggml_fp16_t = u16;
 extern "C" {
+    #[link_name = "llama_ggml_fp16_to_fp32"]
     pub fn ggml_fp16_to_fp32(arg1: ggml_fp16_t) -> f32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp32_to_fp16"]
     pub fn ggml_fp32_to_fp16(arg1: f32) -> ggml_fp16_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp16_to_fp32_row"]
     pub fn ggml_fp16_to_fp32_row(arg1: *const ggml_fp16_t, arg2: *mut f32, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp32_to_fp16_row"]
     pub fn ggml_fp32_to_fp16_row(arg1: *const f32, arg2: *mut ggml_fp16_t, arg3: i64);
 }
 #[repr(C)]
@@ -34,18 +40,23 @@ pub struct ggml_bf16_t {
     pub bits: u16,
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp32_to_bf16"]
     pub fn ggml_fp32_to_bf16(arg1: f32) -> ggml_bf16_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_bf16_to_fp32"]
     pub fn ggml_bf16_to_fp32(arg1: ggml_bf16_t) -> f32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_bf16_to_fp32_row"]
     pub fn ggml_bf16_to_fp32_row(arg1: *const ggml_bf16_t, arg2: *mut f32, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp32_to_bf16_row_ref"]
     pub fn ggml_fp32_to_bf16_row_ref(arg1: *const f32, arg2: *mut ggml_bf16_t, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_fp32_to_bf16_row"]
     pub fn ggml_fp32_to_bf16_row(arg1: *const f32, arg2: *mut ggml_bf16_t, arg3: i64);
 }
 #[repr(C)]
@@ -336,162 +347,214 @@ pub type ggml_abort_callback =
 pub type ggml_guid = [u8; 16usize];
 pub type ggml_guid_t = *mut ggml_guid;
 extern "C" {
+    #[link_name = "llama_ggml_guid_matches"]
     pub fn ggml_guid_matches(guid_a: ggml_guid_t, guid_b: ggml_guid_t) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_version"]
     pub fn ggml_version() -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_commit"]
     pub fn ggml_commit() -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_time_init"]
     pub fn ggml_time_init();
 }
 extern "C" {
+    #[link_name = "llama_ggml_time_ms"]
     pub fn ggml_time_ms() -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_time_us"]
     pub fn ggml_time_us() -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cycles"]
     pub fn ggml_cycles() -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cycles_per_ms"]
     pub fn ggml_cycles_per_ms() -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_fopen"]
     pub fn ggml_fopen(
         fname: *const ::std::os::raw::c_char,
         mode: *const ::std::os::raw::c_char,
     ) -> *mut FILE;
 }
 extern "C" {
+    #[link_name = "llama_ggml_print_object"]
     pub fn ggml_print_object(obj: *const ggml_object);
 }
 extern "C" {
+    #[link_name = "llama_ggml_print_objects"]
     pub fn ggml_print_objects(ctx: *const ggml_context);
 }
 extern "C" {
+    #[link_name = "llama_ggml_nelements"]
     pub fn ggml_nelements(tensor: *const ggml_tensor) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_nrows"]
     pub fn ggml_nrows(tensor: *const ggml_tensor) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_nbytes"]
     pub fn ggml_nbytes(tensor: *const ggml_tensor) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_nbytes_pad"]
     pub fn ggml_nbytes_pad(tensor: *const ggml_tensor) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_blck_size"]
     pub fn ggml_blck_size(type_: ggml_type) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_type_size"]
     pub fn ggml_type_size(type_: ggml_type) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_row_size"]
     pub fn ggml_row_size(type_: ggml_type, ne: i64) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_type_sizef"]
     pub fn ggml_type_sizef(type_: ggml_type) -> f64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_type_name"]
     pub fn ggml_type_name(type_: ggml_type) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_op_name"]
     pub fn ggml_op_name(op: ggml_op) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_op_symbol"]
     pub fn ggml_op_symbol(op: ggml_op) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_unary_op_name"]
     pub fn ggml_unary_op_name(op: ggml_unary_op) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_glu_op_name"]
     pub fn ggml_glu_op_name(op: ggml_glu_op) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_op_desc"]
     pub fn ggml_op_desc(t: *const ggml_tensor) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_element_size"]
     pub fn ggml_element_size(tensor: *const ggml_tensor) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_quantized"]
     pub fn ggml_is_quantized(type_: ggml_type) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_ftype_to_ggml_type"]
     pub fn ggml_ftype_to_ggml_type(ftype: ggml_ftype) -> ggml_type;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_transposed"]
     pub fn ggml_is_transposed(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_permuted"]
     pub fn ggml_is_permuted(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_empty"]
     pub fn ggml_is_empty(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_view"]
     pub fn ggml_is_view(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_scalar"]
     pub fn ggml_is_scalar(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_vector"]
     pub fn ggml_is_vector(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_matrix"]
     pub fn ggml_is_matrix(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_3d"]
     pub fn ggml_is_3d(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_n_dims"]
     pub fn ggml_n_dims(tensor: *const ggml_tensor) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous"]
     pub fn ggml_is_contiguous(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_0"]
     pub fn ggml_is_contiguous_0(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_1"]
     pub fn ggml_is_contiguous_1(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_2"]
     pub fn ggml_is_contiguous_2(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_to_1"]
     pub fn ggml_is_contiguous_to_1(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_to_2"]
     pub fn ggml_is_contiguous_to_2(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_to_3"]
     pub fn ggml_is_contiguous_to_3(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguously_allocated"]
     pub fn ggml_is_contiguously_allocated(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_channels"]
     pub fn ggml_is_contiguous_channels(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_contiguous_rows"]
     pub fn ggml_is_contiguous_rows(tensor: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_are_same_shape"]
     pub fn ggml_are_same_shape(t0: *const ggml_tensor, t1: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_are_same_stride"]
     pub fn ggml_are_same_stride(t0: *const ggml_tensor, t1: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_can_repeat"]
     pub fn ggml_can_repeat(t0: *const ggml_tensor, t1: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_tensor_overhead"]
     pub fn ggml_tensor_overhead() -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_validate_row_data"]
     pub fn ggml_validate_row_data(
         type_: ggml_type,
         data: *const ::std::os::raw::c_void,
@@ -499,33 +562,43 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_init"]
     pub fn ggml_init(params: ggml_init_params) -> *mut ggml_context;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reset"]
     pub fn ggml_reset(ctx: *mut ggml_context);
 }
 extern "C" {
+    #[link_name = "llama_ggml_free"]
     pub fn ggml_free(ctx: *mut ggml_context);
 }
 extern "C" {
+    #[link_name = "llama_ggml_used_mem"]
     pub fn ggml_used_mem(ctx: *const ggml_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_no_alloc"]
     pub fn ggml_get_no_alloc(ctx: *mut ggml_context) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_no_alloc"]
     pub fn ggml_set_no_alloc(ctx: *mut ggml_context, no_alloc: bool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_mem_buffer"]
     pub fn ggml_get_mem_buffer(ctx: *const ggml_context) -> *mut ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_mem_size"]
     pub fn ggml_get_mem_size(ctx: *const ggml_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_max_tensor_size"]
     pub fn ggml_get_max_tensor_size(ctx: *const ggml_context) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_tensor"]
     pub fn ggml_new_tensor(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -534,6 +607,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_tensor_1d"]
     pub fn ggml_new_tensor_1d(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -541,6 +615,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_tensor_2d"]
     pub fn ggml_new_tensor_2d(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -549,6 +624,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_tensor_3d"]
     pub fn ggml_new_tensor_3d(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -558,6 +634,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_tensor_4d"]
     pub fn ggml_new_tensor_4d(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -568,30 +645,37 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_buffer"]
     pub fn ggml_new_buffer(ctx: *mut ggml_context, nbytes: usize) -> *mut ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dup_tensor"]
     pub fn ggml_dup_tensor(ctx: *mut ggml_context, src: *const ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_view_tensor"]
     pub fn ggml_view_tensor(ctx: *mut ggml_context, src: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_first_tensor"]
     pub fn ggml_get_first_tensor(ctx: *const ggml_context) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_next_tensor"]
     pub fn ggml_get_next_tensor(
         ctx: *const ggml_context,
         tensor: *mut ggml_tensor,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_tensor"]
     pub fn ggml_get_tensor(
         ctx: *mut ggml_context,
         name: *const ::std::os::raw::c_char,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_unravel_index"]
     pub fn ggml_unravel_index(
         tensor: *const ggml_tensor,
         i: i64,
@@ -602,27 +686,34 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_unary_op"]
     pub fn ggml_get_unary_op(tensor: *const ggml_tensor) -> ggml_unary_op;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_glu_op"]
     pub fn ggml_get_glu_op(tensor: *const ggml_tensor) -> ggml_glu_op;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_data"]
     pub fn ggml_get_data(tensor: *const ggml_tensor) -> *mut ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_data_f32"]
     pub fn ggml_get_data_f32(tensor: *const ggml_tensor) -> *mut f32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_name"]
     pub fn ggml_get_name(tensor: *const ggml_tensor) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_name"]
     pub fn ggml_set_name(
         tensor: *mut ggml_tensor,
         name: *const ::std::os::raw::c_char,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_format_name"]
     pub fn ggml_format_name(
         tensor: *mut ggml_tensor,
         fmt: *const ::std::os::raw::c_char,
@@ -630,24 +721,31 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_input"]
     pub fn ggml_set_input(tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_output"]
     pub fn ggml_set_output(tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_param"]
     pub fn ggml_set_param(tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_loss"]
     pub fn ggml_set_loss(tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_dup"]
     pub fn ggml_dup(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dup_inplace"]
     pub fn ggml_dup_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add"]
     pub fn ggml_add(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -655,6 +753,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add_inplace"]
     pub fn ggml_add_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -662,6 +761,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add_cast"]
     pub fn ggml_add_cast(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -670,6 +770,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add_id"]
     pub fn ggml_add_id(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -678,6 +779,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add1"]
     pub fn ggml_add1(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -685,6 +787,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add1_inplace"]
     pub fn ggml_add1_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -692,6 +795,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_acc"]
     pub fn ggml_acc(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -703,6 +807,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_acc_inplace"]
     pub fn ggml_acc_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -714,6 +819,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sub"]
     pub fn ggml_sub(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -721,6 +827,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sub_inplace"]
     pub fn ggml_sub_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -728,6 +835,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul"]
     pub fn ggml_mul(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -735,6 +843,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul_inplace"]
     pub fn ggml_mul_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -742,6 +851,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_div"]
     pub fn ggml_div(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -749,6 +859,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_div_inplace"]
     pub fn ggml_div_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -756,63 +867,83 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sqr"]
     pub fn ggml_sqr(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sqr_inplace"]
     pub fn ggml_sqr_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sqrt"]
     pub fn ggml_sqrt(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sqrt_inplace"]
     pub fn ggml_sqrt_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_log"]
     pub fn ggml_log(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_log_inplace"]
     pub fn ggml_log_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_expm1"]
     pub fn ggml_expm1(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_expm1_inplace"]
     pub fn ggml_expm1_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_softplus"]
     pub fn ggml_softplus(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_softplus_inplace"]
     pub fn ggml_softplus_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sin"]
     pub fn ggml_sin(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sin_inplace"]
     pub fn ggml_sin_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cos"]
     pub fn ggml_cos(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cos_inplace"]
     pub fn ggml_cos_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sum"]
     pub fn ggml_sum(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sum_rows"]
     pub fn ggml_sum_rows(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cumsum"]
     pub fn ggml_cumsum(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_mean"]
     pub fn ggml_mean(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_argmax"]
     pub fn ggml_argmax(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_count_equal"]
     pub fn ggml_count_equal(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -820,6 +951,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_repeat"]
     pub fn ggml_repeat(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -827,6 +959,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_repeat_4d"]
     pub fn ggml_repeat_4d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -837,6 +970,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_repeat_back"]
     pub fn ggml_repeat_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -844,6 +978,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_concat"]
     pub fn ggml_concat(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -852,45 +987,59 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_abs"]
     pub fn ggml_abs(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_abs_inplace"]
     pub fn ggml_abs_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sgn"]
     pub fn ggml_sgn(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sgn_inplace"]
     pub fn ggml_sgn_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_neg"]
     pub fn ggml_neg(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_neg_inplace"]
     pub fn ggml_neg_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_step"]
     pub fn ggml_step(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_step_inplace"]
     pub fn ggml_step_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_tanh"]
     pub fn ggml_tanh(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_tanh_inplace"]
     pub fn ggml_tanh_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_elu"]
     pub fn ggml_elu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_elu_inplace"]
     pub fn ggml_elu_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_relu"]
     pub fn ggml_relu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_leaky_relu"]
     pub fn ggml_leaky_relu(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -899,40 +1048,52 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_relu_inplace"]
     pub fn ggml_relu_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sigmoid"]
     pub fn ggml_sigmoid(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_sigmoid_inplace"]
     pub fn ggml_sigmoid_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu"]
     pub fn ggml_gelu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu_inplace"]
     pub fn ggml_gelu_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu_erf"]
     pub fn ggml_gelu_erf(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu_erf_inplace"]
     pub fn ggml_gelu_erf_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu_quick"]
     pub fn ggml_gelu_quick(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gelu_quick_inplace"]
     pub fn ggml_gelu_quick_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor)
         -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_silu"]
     pub fn ggml_silu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_silu_inplace"]
     pub fn ggml_silu_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_silu_back"]
     pub fn ggml_silu_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -940,43 +1101,56 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_hardswish"]
     pub fn ggml_hardswish(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_hardsigmoid"]
     pub fn ggml_hardsigmoid(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_exp"]
     pub fn ggml_exp(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_exp_inplace"]
     pub fn ggml_exp_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_floor"]
     pub fn ggml_floor(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_floor_inplace"]
     pub fn ggml_floor_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_ceil"]
     pub fn ggml_ceil(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_ceil_inplace"]
     pub fn ggml_ceil_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_round"]
     pub fn ggml_round(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_round_inplace"]
     pub fn ggml_round_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
     #[doc = " Truncates the fractional part of each element in the tensor (towards zero).\n For example: trunc(3.7) = 3.0, trunc(-2.9) = -2.0\n Similar to std::trunc in C/C++."]
+    #[link_name = "llama_ggml_trunc"]
     pub fn ggml_trunc(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_trunc_inplace"]
     pub fn ggml_trunc_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_xielu"]
     pub fn ggml_xielu(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -987,6 +1161,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_glu"]
     pub fn ggml_glu(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -995,39 +1170,50 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reglu"]
     pub fn ggml_reglu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reglu_swapped"]
     pub fn ggml_reglu_swapped(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu"]
     pub fn ggml_geglu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_swapped"]
     pub fn ggml_geglu_swapped(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_swiglu"]
     pub fn ggml_swiglu(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_swiglu_swapped"]
     pub fn ggml_swiglu_swapped(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_erf"]
     pub fn ggml_geglu_erf(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_erf_swapped"]
     pub fn ggml_geglu_erf_swapped(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_quick"]
     pub fn ggml_geglu_quick(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_quick_swapped"]
     pub fn ggml_geglu_quick_swapped(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_glu_split"]
     pub fn ggml_glu_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1036,6 +1222,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reglu_split"]
     pub fn ggml_reglu_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1043,6 +1230,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_split"]
     pub fn ggml_geglu_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1050,6 +1238,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_swiglu_split"]
     pub fn ggml_swiglu_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1057,6 +1246,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_erf_split"]
     pub fn ggml_geglu_erf_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1064,6 +1254,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_geglu_quick_split"]
     pub fn ggml_geglu_quick_split(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1071,6 +1262,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_swiglu_oai"]
     pub fn ggml_swiglu_oai(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1080,6 +1272,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_swiglu_clamp"]
     pub fn ggml_swiglu_clamp(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1088,9 +1281,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_norm"]
     pub fn ggml_norm(ctx: *mut ggml_context, a: *mut ggml_tensor, eps: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_norm_inplace"]
     pub fn ggml_norm_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1098,10 +1293,12 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rms_norm"]
     pub fn ggml_rms_norm(ctx: *mut ggml_context, a: *mut ggml_tensor, eps: f32)
         -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rms_norm_inplace"]
     pub fn ggml_rms_norm_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1109,6 +1306,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_group_norm"]
     pub fn ggml_group_norm(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1117,6 +1315,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_group_norm_inplace"]
     pub fn ggml_group_norm_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1125,9 +1324,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_l2_norm"]
     pub fn ggml_l2_norm(ctx: *mut ggml_context, a: *mut ggml_tensor, eps: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_l2_norm_inplace"]
     pub fn ggml_l2_norm_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1135,6 +1336,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rms_norm_back"]
     pub fn ggml_rms_norm_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1143,9 +1345,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_prec_set_acc"]
     pub fn ggml_prec_set_acc(a: *mut ggml_tensor, prec: ggml_prec) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_prec_set_src"]
     pub fn ggml_prec_set_src(
         a: *mut ggml_tensor,
         prec: ggml_prec,
@@ -1153,12 +1357,15 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_prec_get_acc"]
     pub fn ggml_prec_get_acc(a: *const ggml_tensor) -> ggml_prec;
 }
 extern "C" {
+    #[link_name = "llama_ggml_prec_get_src"]
     pub fn ggml_prec_get_src(a: *const ggml_tensor, idx: ::std::os::raw::c_int) -> ggml_prec;
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul_mat"]
     pub fn ggml_mul_mat(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1166,12 +1373,15 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul_mat_set_prec"]
     pub fn ggml_mul_mat_set_prec(a: *mut ggml_tensor, prec: ggml_prec);
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul_mat_set_hint"]
     pub fn ggml_mul_mat_set_hint(a: *mut ggml_tensor, hint: ggml_op_hint);
 }
 extern "C" {
+    #[link_name = "llama_ggml_mul_mat_id"]
     pub fn ggml_mul_mat_id(
         ctx: *mut ggml_context,
         as_: *mut ggml_tensor,
@@ -1180,6 +1390,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_out_prod"]
     pub fn ggml_out_prod(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1187,9 +1398,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_scale"]
     pub fn ggml_scale(ctx: *mut ggml_context, a: *mut ggml_tensor, s: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_scale_inplace"]
     pub fn ggml_scale_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1197,6 +1410,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_scale_bias"]
     pub fn ggml_scale_bias(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1205,6 +1419,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_scale_bias_inplace"]
     pub fn ggml_scale_bias_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1213,6 +1428,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set"]
     pub fn ggml_set(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1224,6 +1440,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_inplace"]
     pub fn ggml_set_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1235,6 +1452,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_1d"]
     pub fn ggml_set_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1243,6 +1461,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_1d_inplace"]
     pub fn ggml_set_1d_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1251,6 +1470,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_2d"]
     pub fn ggml_set_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1260,6 +1480,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_2d_inplace"]
     pub fn ggml_set_2d_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1269,6 +1490,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpy"]
     pub fn ggml_cpy(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1276,6 +1498,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cast"]
     pub fn ggml_cast(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1283,12 +1506,15 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cont"]
     pub fn ggml_cont(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cont_1d"]
     pub fn ggml_cont_1d(ctx: *mut ggml_context, a: *mut ggml_tensor, ne0: i64) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cont_2d"]
     pub fn ggml_cont_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1297,6 +1523,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cont_3d"]
     pub fn ggml_cont_3d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1306,6 +1533,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cont_4d"]
     pub fn ggml_cont_4d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1316,6 +1544,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reshape"]
     pub fn ggml_reshape(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1323,6 +1552,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reshape_1d"]
     pub fn ggml_reshape_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1330,6 +1560,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reshape_2d"]
     pub fn ggml_reshape_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1338,6 +1569,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reshape_3d"]
     pub fn ggml_reshape_3d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1347,6 +1579,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_reshape_4d"]
     pub fn ggml_reshape_4d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1357,6 +1590,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_view_1d"]
     pub fn ggml_view_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1365,6 +1599,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_view_2d"]
     pub fn ggml_view_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1375,6 +1610,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_view_3d"]
     pub fn ggml_view_3d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1387,6 +1623,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_view_4d"]
     pub fn ggml_view_4d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1401,6 +1638,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_permute"]
     pub fn ggml_permute(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1411,9 +1649,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_transpose"]
     pub fn ggml_transpose(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_rows"]
     pub fn ggml_get_rows(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1421,6 +1661,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_rows_back"]
     pub fn ggml_get_rows_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1429,6 +1670,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_rows"]
     pub fn ggml_set_rows(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1437,9 +1679,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_diag"]
     pub fn ggml_diag(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_diag_mask_inf"]
     pub fn ggml_diag_mask_inf(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1447,6 +1691,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_diag_mask_inf_inplace"]
     pub fn ggml_diag_mask_inf_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1454,6 +1699,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_diag_mask_zero"]
     pub fn ggml_diag_mask_zero(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1461,6 +1707,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_diag_mask_zero_inplace"]
     pub fn ggml_diag_mask_zero_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1468,6 +1715,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_clamp"]
     pub fn ggml_clamp(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1476,6 +1724,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_clamp_inplace"]
     pub fn ggml_clamp_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1484,12 +1733,15 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max"]
     pub fn ggml_soft_max(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_inplace"]
     pub fn ggml_soft_max_inplace(ctx: *mut ggml_context, a: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_ext"]
     pub fn ggml_soft_max_ext(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1499,6 +1751,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_ext_inplace"]
     pub fn ggml_soft_max_ext_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1508,9 +1761,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_add_sinks"]
     pub fn ggml_soft_max_add_sinks(a: *mut ggml_tensor, sinks: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_ext_back"]
     pub fn ggml_soft_max_ext_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1520,6 +1775,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_soft_max_ext_back_inplace"]
     pub fn ggml_soft_max_ext_back_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1529,6 +1785,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope"]
     pub fn ggml_rope(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1538,6 +1795,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_inplace"]
     pub fn ggml_rope_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1547,6 +1805,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_ext"]
     pub fn ggml_rope_ext(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1564,6 +1823,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_multi"]
     pub fn ggml_rope_multi(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1582,6 +1842,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_ext_inplace"]
     pub fn ggml_rope_ext_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1599,6 +1860,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_multi_inplace"]
     pub fn ggml_rope_multi_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1617,6 +1879,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_custom"]
     pub fn ggml_rope_custom(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1633,6 +1896,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_custom_inplace"]
     pub fn ggml_rope_custom_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1649,6 +1913,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_yarn_corr_dims"]
     pub fn ggml_rope_yarn_corr_dims(
         n_dims: ::std::os::raw::c_int,
         n_ctx_orig: ::std::os::raw::c_int,
@@ -1659,6 +1924,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_ext_back"]
     pub fn ggml_rope_ext_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1676,6 +1942,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_multi_back"]
     pub fn ggml_rope_multi_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1694,12 +1961,14 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rope_set_offset"]
     pub fn ggml_rope_set_offset(
         a: *mut ggml_tensor,
         n_offs: ::std::os::raw::c_int,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_im2col"]
     pub fn ggml_im2col(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1715,6 +1984,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_im2col_back"]
     pub fn ggml_im2col_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1730,6 +2000,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_col2im_1d"]
     pub fn ggml_col2im_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1739,6 +2010,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_1d"]
     pub fn ggml_conv_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1749,6 +2021,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_1d_ph"]
     pub fn ggml_conv_1d_ph(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1758,6 +2031,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_1d_dw"]
     pub fn ggml_conv_1d_dw(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1768,6 +2042,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_1d_dw_ph"]
     pub fn ggml_conv_1d_dw_ph(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1777,6 +2052,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_transpose_1d"]
     pub fn ggml_conv_transpose_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1787,6 +2063,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d"]
     pub fn ggml_conv_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1800,6 +2077,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_im2col_3d"]
     pub fn ggml_im2col_3d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1818,6 +2096,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_3d"]
     pub fn ggml_conv_3d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1835,6 +2114,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d_sk_p0"]
     pub fn ggml_conv_2d_sk_p0(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1842,6 +2122,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d_s1_ph"]
     pub fn ggml_conv_2d_s1_ph(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1849,6 +2130,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d_dw"]
     pub fn ggml_conv_2d_dw(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1862,6 +2144,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d_dw_direct"]
     pub fn ggml_conv_2d_dw_direct(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1875,6 +2158,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_transpose_2d_p0"]
     pub fn ggml_conv_transpose_2d_p0(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1883,6 +2167,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_2d_direct"]
     pub fn ggml_conv_2d_direct(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1896,6 +2181,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_conv_3d_direct"]
     pub fn ggml_conv_3d_direct(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1919,6 +2205,7 @@ pub const GGML_OP_POOL_AVG: ggml_op_pool = 1;
 pub const GGML_OP_POOL_COUNT: ggml_op_pool = 2;
 pub type ggml_op_pool = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_pool_1d"]
     pub fn ggml_pool_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1929,6 +2216,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pool_2d"]
     pub fn ggml_pool_2d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1942,6 +2230,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pool_2d_back"]
     pub fn ggml_pool_2d_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1964,6 +2253,7 @@ pub const GGML_SCALE_FLAG_ALIGN_CORNERS: ggml_scale_flag = 256;
 pub const GGML_SCALE_FLAG_ANTIALIAS: ggml_scale_flag = 512;
 pub type ggml_scale_flag = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_upscale"]
     pub fn ggml_upscale(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1972,6 +2262,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_upscale_ext"]
     pub fn ggml_upscale_ext(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1983,6 +2274,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_interpolate"]
     pub fn ggml_interpolate(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -1994,6 +2286,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pad"]
     pub fn ggml_pad(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2004,6 +2297,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pad_circular"]
     pub fn ggml_pad_circular(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2014,6 +2308,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pad_ext"]
     pub fn ggml_pad_ext(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2028,6 +2323,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pad_ext_circular"]
     pub fn ggml_pad_ext_circular(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2042,6 +2338,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_pad_reflect_1d"]
     pub fn ggml_pad_reflect_1d(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2050,6 +2347,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_roll"]
     pub fn ggml_roll(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2060,6 +2358,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_tri"]
     pub fn ggml_tri(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2067,9 +2366,11 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_fill"]
     pub fn ggml_fill(ctx: *mut ggml_context, a: *mut ggml_tensor, c: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_fill_inplace"]
     pub fn ggml_fill_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2077,6 +2378,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_timestep_embedding"]
     pub fn ggml_timestep_embedding(
         ctx: *mut ggml_context,
         timesteps: *mut ggml_tensor,
@@ -2088,6 +2390,7 @@ pub const GGML_SORT_ORDER_ASC: ggml_sort_order = 0;
 pub const GGML_SORT_ORDER_DESC: ggml_sort_order = 1;
 pub type ggml_sort_order = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_argsort"]
     pub fn ggml_argsort(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2095,6 +2398,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_argsort_top_k"]
     pub fn ggml_argsort_top_k(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2102,6 +2406,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_top_k"]
     pub fn ggml_top_k(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2109,6 +2414,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_arange"]
     pub fn ggml_arange(
         ctx: *mut ggml_context,
         start: f32,
@@ -2117,6 +2423,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext"]
     pub fn ggml_flash_attn_ext(
         ctx: *mut ggml_context,
         q: *mut ggml_tensor,
@@ -2129,6 +2436,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext_rows"]
     pub fn ggml_flash_attn_ext_rows(
         ctx: *mut ggml_context,
         q: *mut ggml_tensor,
@@ -2142,18 +2450,23 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext_set_prec"]
     pub fn ggml_flash_attn_ext_set_prec(a: *mut ggml_tensor, prec: ggml_prec);
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext_get_prec"]
     pub fn ggml_flash_attn_ext_get_prec(a: *const ggml_tensor) -> ggml_prec;
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext_set_n_kv_max"]
     pub fn ggml_flash_attn_ext_set_n_kv_max(a: *mut ggml_tensor, n_kv_max: i32);
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_ext_add_sinks"]
     pub fn ggml_flash_attn_ext_add_sinks(a: *mut ggml_tensor, sinks: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_flash_attn_back"]
     pub fn ggml_flash_attn_back(
         ctx: *mut ggml_context,
         q: *mut ggml_tensor,
@@ -2164,6 +2477,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_ssm_conv"]
     pub fn ggml_ssm_conv(
         ctx: *mut ggml_context,
         sx: *mut ggml_tensor,
@@ -2171,6 +2485,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_ssm_scan"]
     pub fn ggml_ssm_scan(
         ctx: *mut ggml_context,
         s: *mut ggml_tensor,
@@ -2184,6 +2499,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_win_part"]
     pub fn ggml_win_part(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2191,6 +2507,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_win_unpart"]
     pub fn ggml_win_unpart(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2200,6 +2517,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_unary"]
     pub fn ggml_unary(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2207,6 +2525,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_unary_inplace"]
     pub fn ggml_unary_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2214,6 +2533,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_rel_pos"]
     pub fn ggml_get_rel_pos(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2222,6 +2542,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add_rel_pos"]
     pub fn ggml_add_rel_pos(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2230,6 +2551,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_add_rel_pos_inplace"]
     pub fn ggml_add_rel_pos_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2238,6 +2560,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rwkv_wkv6"]
     pub fn ggml_rwkv_wkv6(
         ctx: *mut ggml_context,
         k: *mut ggml_tensor,
@@ -2249,6 +2572,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gated_linear_attn"]
     pub fn ggml_gated_linear_attn(
         ctx: *mut ggml_context,
         k: *mut ggml_tensor,
@@ -2260,6 +2584,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_rwkv_wkv7"]
     pub fn ggml_rwkv_wkv7(
         ctx: *mut ggml_context,
         r: *mut ggml_tensor,
@@ -2272,6 +2597,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_solve_tri"]
     pub fn ggml_solve_tri(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2282,6 +2608,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gated_delta_net"]
     pub fn ggml_gated_delta_net(
         ctx: *mut ggml_context,
         q: *mut ggml_tensor,
@@ -2294,6 +2621,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_lightning_indexer"]
     pub fn ggml_lightning_indexer(
         ctx: *mut ggml_context,
         q: *mut ggml_tensor,
@@ -2303,6 +2631,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dsv4_hc_comb"]
     pub fn ggml_dsv4_hc_comb(
         ctx: *mut ggml_context,
         mixes: *mut ggml_tensor,
@@ -2313,6 +2642,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dsv4_hc_pre"]
     pub fn ggml_dsv4_hc_pre(
         ctx: *mut ggml_context,
         x: *mut ggml_tensor,
@@ -2320,6 +2650,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dsv4_hc_pre_gated"]
     pub fn ggml_dsv4_hc_pre_gated(
         ctx: *mut ggml_context,
         x: *mut ggml_tensor,
@@ -2328,6 +2659,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_dsv4_hc_post"]
     pub fn ggml_dsv4_hc_post(
         ctx: *mut ggml_context,
         x: *mut ggml_tensor,
@@ -2337,6 +2669,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_top_k_mask"]
     pub fn ggml_top_k_mask(
         ctx: *mut ggml_context,
         mask: *mut ggml_tensor,
@@ -2377,6 +2710,7 @@ pub type ggml_custom3_op_t = ::std::option::Option<
     ),
 >;
 extern "C" {
+    #[link_name = "llama_ggml_map_custom1"]
     pub fn ggml_map_custom1(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2386,6 +2720,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_map_custom1_inplace"]
     pub fn ggml_map_custom1_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2395,6 +2730,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_map_custom2"]
     pub fn ggml_map_custom2(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2405,6 +2741,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_map_custom2_inplace"]
     pub fn ggml_map_custom2_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2415,6 +2752,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_map_custom3"]
     pub fn ggml_map_custom3(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2426,6 +2764,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_map_custom3_inplace"]
     pub fn ggml_map_custom3_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2445,6 +2784,7 @@ pub type ggml_custom_op_t = ::std::option::Option<
     ),
 >;
 extern "C" {
+    #[link_name = "llama_ggml_custom_4d"]
     pub fn ggml_custom_4d(
         ctx: *mut ggml_context,
         type_: ggml_type,
@@ -2460,6 +2800,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_custom_inplace"]
     pub fn ggml_custom_inplace(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2471,6 +2812,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cross_entropy_loss"]
     pub fn ggml_cross_entropy_loss(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2478,6 +2820,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cross_entropy_loss_back"]
     pub fn ggml_cross_entropy_loss_back(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2486,6 +2829,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_step_adamw"]
     pub fn ggml_opt_step_adamw(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2496,6 +2840,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_step_sgd"]
     pub fn ggml_opt_step_sgd(
         ctx: *mut ggml_context,
         a: *mut ggml_tensor,
@@ -2504,6 +2849,7 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_build_forward_select"]
     pub fn ggml_build_forward_select(
         cgraph: *mut ggml_cgraph,
         tensors: *mut *mut ggml_tensor,
@@ -2512,12 +2858,15 @@ extern "C" {
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_build_forward_expand"]
     pub fn ggml_build_forward_expand(cgraph: *mut ggml_cgraph, tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_build_forward_order"]
     pub fn ggml_build_forward_order(cgraph: *mut ggml_cgraph, tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_build_backward_expand"]
     pub fn ggml_build_backward_expand(
         ctx: *mut ggml_context,
         cgraph: *mut ggml_cgraph,
@@ -2525,9 +2874,11 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_graph"]
     pub fn ggml_new_graph(ctx: *mut ggml_context) -> *mut ggml_cgraph;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_graph_custom"]
     pub fn ggml_new_graph_custom(
         ctx: *mut ggml_context,
         size: usize,
@@ -2535,6 +2886,7 @@ extern "C" {
     ) -> *mut ggml_cgraph;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_dup"]
     pub fn ggml_graph_dup(
         ctx: *mut ggml_context,
         cgraph: *mut ggml_cgraph,
@@ -2542,57 +2894,72 @@ extern "C" {
     ) -> *mut ggml_cgraph;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_cpy"]
     pub fn ggml_graph_cpy(src: *mut ggml_cgraph, dst: *mut ggml_cgraph);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_reset"]
     pub fn ggml_graph_reset(cgraph: *mut ggml_cgraph);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_clear"]
     pub fn ggml_graph_clear(cgraph: *mut ggml_cgraph);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_size"]
     pub fn ggml_graph_size(cgraph: *mut ggml_cgraph) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_node"]
     pub fn ggml_graph_node(cgraph: *mut ggml_cgraph, i: ::std::os::raw::c_int) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_nodes"]
     pub fn ggml_graph_nodes(cgraph: *mut ggml_cgraph) -> *mut *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_n_nodes"]
     pub fn ggml_graph_n_nodes(cgraph: *mut ggml_cgraph) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_add_node"]
     pub fn ggml_graph_add_node(cgraph: *mut ggml_cgraph, tensor: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_overhead"]
     pub fn ggml_graph_overhead() -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_overhead_custom"]
     pub fn ggml_graph_overhead_custom(size: usize, grads: bool) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_get_tensor"]
     pub fn ggml_graph_get_tensor(
         cgraph: *const ggml_cgraph,
         name: *const ::std::os::raw::c_char,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_get_grad"]
     pub fn ggml_graph_get_grad(
         cgraph: *const ggml_cgraph,
         node: *const ggml_tensor,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_get_grad_acc"]
     pub fn ggml_graph_get_grad_acc(
         cgraph: *const ggml_cgraph,
         node: *const ggml_tensor,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_print"]
     pub fn ggml_graph_print(cgraph: *const ggml_cgraph);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_dump_dot"]
     pub fn ggml_graph_dump_dot(
         gb: *const ggml_cgraph,
         cgraph: *const ggml_cgraph,
@@ -2607,27 +2974,34 @@ pub type ggml_log_callback = ::std::option::Option<
     ),
 >;
 extern "C" {
+    #[link_name = "llama_ggml_log_get"]
     pub fn ggml_log_get(
         log_callback: *mut ggml_log_callback,
         user_data: *mut *mut ::std::os::raw::c_void,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_log_set"]
     pub fn ggml_log_set(log_callback: ggml_log_callback, user_data: *mut ::std::os::raw::c_void);
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_zero"]
     pub fn ggml_set_zero(tensor: *mut ggml_tensor) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_quantize_init"]
     pub fn ggml_quantize_init(type_: ggml_type);
 }
 extern "C" {
+    #[link_name = "llama_ggml_quantize_free"]
     pub fn ggml_quantize_free();
 }
 extern "C" {
+    #[link_name = "llama_ggml_quantize_requires_imatrix"]
     pub fn ggml_quantize_requires_imatrix(type_: ggml_type) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_quantize_chunk"]
     pub fn ggml_quantize_chunk(
         type_: ggml_type,
         src: *const f32,
@@ -2656,6 +3030,7 @@ pub struct ggml_type_traits {
     pub from_float_ref: ggml_from_float_t,
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_type_traits"]
     pub fn ggml_get_type_traits(type_: ggml_type) -> *const ggml_type_traits;
 }
 pub const GGML_SCHED_PRIO_LOW: ggml_sched_priority = -1;
@@ -2681,17 +3056,20 @@ pub struct ggml_threadpool {
 }
 pub type ggml_threadpool_t = *mut ggml_threadpool;
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_params_default"]
     pub fn ggml_threadpool_params_default(
         n_threads: ::std::os::raw::c_int,
     ) -> ggml_threadpool_params;
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_params_init"]
     pub fn ggml_threadpool_params_init(
         p: *mut ggml_threadpool_params,
         n_threads: ::std::os::raw::c_int,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_params_match"]
     pub fn ggml_threadpool_params_match(
         p0: *const ggml_threadpool_params,
         p1: *const ggml_threadpool_params,
@@ -2719,9 +3097,11 @@ pub struct ggml_tallocr {
     pub offset: usize,
 }
 extern "C" {
+    #[link_name = "llama_ggml_tallocr_new"]
     pub fn ggml_tallocr_new(buffer: ggml_backend_buffer_t) -> ggml_tallocr;
 }
 extern "C" {
+    #[link_name = "llama_ggml_tallocr_alloc"]
     pub fn ggml_tallocr_alloc(talloc: *mut ggml_tallocr, tensor: *mut ggml_tensor) -> ggml_status;
 }
 #[repr(C)]
@@ -2731,21 +3111,26 @@ pub struct ggml_gallocr {
 }
 pub type ggml_gallocr_t = *mut ggml_gallocr;
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_new"]
     pub fn ggml_gallocr_new(buft: ggml_backend_buffer_type_t) -> ggml_gallocr_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_new_n"]
     pub fn ggml_gallocr_new_n(
         bufts: *mut ggml_backend_buffer_type_t,
         n_bufs: ::std::os::raw::c_int,
     ) -> ggml_gallocr_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_free"]
     pub fn ggml_gallocr_free(galloc: ggml_gallocr_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_reserve"]
     pub fn ggml_gallocr_reserve(galloc: ggml_gallocr_t, graph: *mut ggml_cgraph) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_reserve_n_size"]
     pub fn ggml_gallocr_reserve_n_size(
         galloc: ggml_gallocr_t,
         graph: *mut ggml_cgraph,
@@ -2755,6 +3140,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_reserve_n"]
     pub fn ggml_gallocr_reserve_n(
         galloc: ggml_gallocr_t,
         graph: *mut ggml_cgraph,
@@ -2763,27 +3149,32 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_alloc_graph"]
     pub fn ggml_gallocr_alloc_graph(galloc: ggml_gallocr_t, graph: *mut ggml_cgraph) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_gallocr_get_buffer_size"]
     pub fn ggml_gallocr_get_buffer_size(
         galloc: ggml_gallocr_t,
         buffer_id: ::std::os::raw::c_int,
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_alloc_ctx_tensors_from_buft_size"]
     pub fn ggml_backend_alloc_ctx_tensors_from_buft_size(
         ctx: *mut ggml_context,
         buft: ggml_backend_buffer_type_t,
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_alloc_ctx_tensors_from_buft"]
     pub fn ggml_backend_alloc_ctx_tensors_from_buft(
         ctx: *mut ggml_context,
         buft: ggml_backend_buffer_type_t,
     ) -> *mut ggml_backend_buffer;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_alloc_ctx_tensors"]
     pub fn ggml_backend_alloc_ctx_tensors(
         ctx: *mut ggml_context,
         backend: ggml_backend_t,
@@ -2809,17 +3200,20 @@ pub struct ggml_backend_device {
 }
 pub type ggml_backend_dev_t = *mut ggml_backend_device;
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_name"]
     pub fn ggml_backend_buft_name(
         buft: ggml_backend_buffer_type_t,
     ) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_alloc_buffer"]
     pub fn ggml_backend_buft_alloc_buffer(
         buft: ggml_backend_buffer_type_t,
         size: usize,
     ) -> ggml_backend_buffer_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_alloc_buffer_n"]
     pub fn ggml_backend_buft_alloc_buffer_n(
         buft: ggml_backend_buffer_type_t,
         tensors: *mut *mut ggml_tensor,
@@ -2827,18 +3221,22 @@ extern "C" {
     ) -> ggml_backend_buffer_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_get_alignment"]
     pub fn ggml_backend_buft_get_alignment(buft: ggml_backend_buffer_type_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_get_max_size"]
     pub fn ggml_backend_buft_get_max_size(buft: ggml_backend_buffer_type_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_get_alloc_size"]
     pub fn ggml_backend_buft_get_alloc_size(
         buft: ggml_backend_buffer_type_t,
         tensor: *const ggml_tensor,
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_get_alloc_size_n"]
     pub fn ggml_backend_buft_get_alloc_size_n(
         buft: ggml_backend_buffer_type_t,
         tensors: *mut *mut ggml_tensor,
@@ -2846,9 +3244,11 @@ extern "C" {
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_is_host"]
     pub fn ggml_backend_buft_is_host(buft: ggml_backend_buffer_type_t) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buft_get_device"]
     pub fn ggml_backend_buft_get_device(buft: ggml_backend_buffer_type_t) -> ggml_backend_dev_t;
 }
 pub const GGML_BACKEND_BUFFER_USAGE_ANY: ggml_backend_buffer_usage = 0;
@@ -2856,67 +3256,83 @@ pub const GGML_BACKEND_BUFFER_USAGE_WEIGHTS: ggml_backend_buffer_usage = 1;
 pub const GGML_BACKEND_BUFFER_USAGE_COMPUTE: ggml_backend_buffer_usage = 2;
 pub type ggml_backend_buffer_usage = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_name"]
     pub fn ggml_backend_buffer_name(buffer: ggml_backend_buffer_t)
         -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_free"]
     pub fn ggml_backend_buffer_free(buffer: ggml_backend_buffer_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_base"]
     pub fn ggml_backend_buffer_get_base(
         buffer: ggml_backend_buffer_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_size"]
     pub fn ggml_backend_buffer_get_size(buffer: ggml_backend_buffer_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_init_tensor"]
     pub fn ggml_backend_buffer_init_tensor(
         buffer: ggml_backend_buffer_t,
         tensor: *mut ggml_tensor,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_alignment"]
     pub fn ggml_backend_buffer_get_alignment(buffer: ggml_backend_buffer_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_max_size"]
     pub fn ggml_backend_buffer_get_max_size(buffer: ggml_backend_buffer_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_alloc_size"]
     pub fn ggml_backend_buffer_get_alloc_size(
         buffer: ggml_backend_buffer_t,
         tensor: *const ggml_tensor,
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_clear"]
     pub fn ggml_backend_buffer_clear(buffer: ggml_backend_buffer_t, value: u8);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_is_host"]
     pub fn ggml_backend_buffer_is_host(buffer: ggml_backend_buffer_t) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_set_usage"]
     pub fn ggml_backend_buffer_set_usage(
         buffer: ggml_backend_buffer_t,
         usage: ggml_backend_buffer_usage,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_usage"]
     pub fn ggml_backend_buffer_get_usage(
         buffer: ggml_backend_buffer_t,
     ) -> ggml_backend_buffer_usage;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_get_type"]
     pub fn ggml_backend_buffer_get_type(
         buffer: ggml_backend_buffer_t,
     ) -> ggml_backend_buffer_type_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_buffer_reset"]
     pub fn ggml_backend_buffer_reset(buffer: ggml_backend_buffer_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_copy"]
     pub fn ggml_backend_tensor_copy(src: *const ggml_tensor, dst: *mut ggml_tensor);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_copy_n"]
     pub fn ggml_backend_tensor_copy_n(
         srcs: *const *const ggml_tensor,
         dsts: *const *mut ggml_tensor,
@@ -2924,30 +3340,38 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_guid"]
     pub fn ggml_backend_guid(backend: ggml_backend_t) -> ggml_guid_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_name"]
     pub fn ggml_backend_name(backend: ggml_backend_t) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_free"]
     pub fn ggml_backend_free(backend: ggml_backend_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_get_default_buffer_type"]
     pub fn ggml_backend_get_default_buffer_type(
         backend: ggml_backend_t,
     ) -> ggml_backend_buffer_type_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_alloc_buffer"]
     pub fn ggml_backend_alloc_buffer(backend: ggml_backend_t, size: usize)
         -> ggml_backend_buffer_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_get_alignment"]
     pub fn ggml_backend_get_alignment(backend: ggml_backend_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_get_max_size"]
     pub fn ggml_backend_get_max_size(backend: ggml_backend_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_set_async"]
     pub fn ggml_backend_tensor_set_async(
         backend: ggml_backend_t,
         tensor: *mut ggml_tensor,
@@ -2957,6 +3381,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_get_async"]
     pub fn ggml_backend_tensor_get_async(
         backend: ggml_backend_t,
         tensor: *const ggml_tensor,
@@ -2966,6 +3391,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_set_2d_async"]
     pub fn ggml_backend_tensor_set_2d_async(
         backend: ggml_backend_t,
         tensor: *mut ggml_tensor,
@@ -2978,6 +3404,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_get_2d_async"]
     pub fn ggml_backend_tensor_get_2d_async(
         backend: ggml_backend_t,
         tensor: *const ggml_tensor,
@@ -2990,6 +3417,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_set"]
     pub fn ggml_backend_tensor_set(
         tensor: *mut ggml_tensor,
         data: *const ::std::os::raw::c_void,
@@ -2998,6 +3426,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_get"]
     pub fn ggml_backend_tensor_get(
         tensor: *const ggml_tensor,
         data: *mut ::std::os::raw::c_void,
@@ -3006,6 +3435,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_set_2d"]
     pub fn ggml_backend_tensor_set_2d(
         tensor: *mut ggml_tensor,
         data: *const ::std::os::raw::c_void,
@@ -3017,6 +3447,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_get_2d"]
     pub fn ggml_backend_tensor_get_2d(
         tensor: *const ggml_tensor,
         data: *mut ::std::os::raw::c_void,
@@ -3028,6 +3459,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_set_n"]
     pub fn ggml_backend_tensor_set_n(
         tensors: *const *mut ggml_tensor,
         data: *const ::std::os::raw::c_void,
@@ -3038,6 +3470,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_get_n"]
     pub fn ggml_backend_tensor_get_n(
         tensors: *const *const ggml_tensor,
         data: *mut ::std::os::raw::c_void,
@@ -3048,6 +3481,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_memset"]
     pub fn ggml_backend_tensor_memset(
         tensor: *mut ggml_tensor,
         value: u8,
@@ -3056,48 +3490,58 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_synchronize"]
     pub fn ggml_backend_synchronize(backend: ggml_backend_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_plan_create"]
     pub fn ggml_backend_graph_plan_create(
         backend: ggml_backend_t,
         cgraph: *mut ggml_cgraph,
     ) -> ggml_backend_graph_plan_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_plan_free"]
     pub fn ggml_backend_graph_plan_free(backend: ggml_backend_t, plan: ggml_backend_graph_plan_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_plan_compute"]
     pub fn ggml_backend_graph_plan_compute(
         backend: ggml_backend_t,
         plan: ggml_backend_graph_plan_t,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_compute"]
     pub fn ggml_backend_graph_compute(
         backend: ggml_backend_t,
         cgraph: *mut ggml_cgraph,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_compute_async"]
     pub fn ggml_backend_graph_compute_async(
         backend: ggml_backend_t,
         cgraph: *mut ggml_cgraph,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_supports_op"]
     pub fn ggml_backend_supports_op(backend: ggml_backend_t, op: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_supports_buft"]
     pub fn ggml_backend_supports_buft(
         backend: ggml_backend_t,
         buft: ggml_backend_buffer_type_t,
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_offload_op"]
     pub fn ggml_backend_offload_op(backend: ggml_backend_t, op: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_copy_async"]
     pub fn ggml_backend_tensor_copy_async(
         backend_src: ggml_backend_t,
         backend_dst: ggml_backend_t,
@@ -3106,21 +3550,27 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_get_device"]
     pub fn ggml_backend_get_device(backend: ggml_backend_t) -> ggml_backend_dev_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_event_new"]
     pub fn ggml_backend_event_new(device: ggml_backend_dev_t) -> ggml_backend_event_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_event_free"]
     pub fn ggml_backend_event_free(event: ggml_backend_event_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_event_record"]
     pub fn ggml_backend_event_record(event: ggml_backend_event_t, backend: ggml_backend_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_event_synchronize"]
     pub fn ggml_backend_event_synchronize(event: ggml_backend_event_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_event_wait"]
     pub fn ggml_backend_event_wait(backend: ggml_backend_t, event: ggml_backend_event_t);
 }
 pub const GGML_BACKEND_DEVICE_TYPE_CPU: ggml_backend_dev_type = 0;
@@ -3150,43 +3600,53 @@ pub struct ggml_backend_dev_props {
     pub caps: ggml_backend_dev_caps,
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_name"]
     pub fn ggml_backend_dev_name(device: ggml_backend_dev_t) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_description"]
     pub fn ggml_backend_dev_description(
         device: ggml_backend_dev_t,
     ) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_memory"]
     pub fn ggml_backend_dev_memory(device: ggml_backend_dev_t, free: *mut usize, total: *mut usize);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_type"]
     pub fn ggml_backend_dev_type(device: ggml_backend_dev_t) -> ggml_backend_dev_type;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_get_props"]
     pub fn ggml_backend_dev_get_props(
         device: ggml_backend_dev_t,
         props: *mut ggml_backend_dev_props,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_backend_reg"]
     pub fn ggml_backend_dev_backend_reg(device: ggml_backend_dev_t) -> ggml_backend_reg_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_init"]
     pub fn ggml_backend_dev_init(
         device: ggml_backend_dev_t,
         params: *const ::std::os::raw::c_char,
     ) -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_buffer_type"]
     pub fn ggml_backend_dev_buffer_type(device: ggml_backend_dev_t) -> ggml_backend_buffer_type_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_host_buffer_type"]
     pub fn ggml_backend_dev_host_buffer_type(
         device: ggml_backend_dev_t,
     ) -> ggml_backend_buffer_type_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_buffer_from_host_ptr"]
     pub fn ggml_backend_dev_buffer_from_host_ptr(
         device: ggml_backend_dev_t,
         ptr: *mut ::std::os::raw::c_void,
@@ -3195,28 +3655,35 @@ extern "C" {
     ) -> ggml_backend_buffer_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_supports_op"]
     pub fn ggml_backend_dev_supports_op(device: ggml_backend_dev_t, op: *const ggml_tensor)
         -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_supports_buft"]
     pub fn ggml_backend_dev_supports_buft(
         device: ggml_backend_dev_t,
         buft: ggml_backend_buffer_type_t,
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_offload_op"]
     pub fn ggml_backend_dev_offload_op(device: ggml_backend_dev_t, op: *const ggml_tensor) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_name"]
     pub fn ggml_backend_reg_name(reg: ggml_backend_reg_t) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_dev_count"]
     pub fn ggml_backend_reg_dev_count(reg: ggml_backend_reg_t) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_dev_get"]
     pub fn ggml_backend_reg_dev_get(reg: ggml_backend_reg_t, index: usize) -> ggml_backend_dev_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_get_proc_address"]
     pub fn ggml_backend_reg_get_proc_address(
         reg: ggml_backend_reg_t,
         name: *const ::std::os::raw::c_char,
@@ -3282,57 +3749,73 @@ pub type ggml_backend_get_features_t = ::std::option::Option<
     unsafe extern "C" fn(reg: ggml_backend_reg_t) -> *mut ggml_backend_feature,
 >;
 extern "C" {
+    #[link_name = "llama_ggml_backend_register"]
     pub fn ggml_backend_register(reg: ggml_backend_reg_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_device_register"]
     pub fn ggml_backend_device_register(device: ggml_backend_dev_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_count"]
     pub fn ggml_backend_reg_count() -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_get"]
     pub fn ggml_backend_reg_get(index: usize) -> ggml_backend_reg_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_reg_by_name"]
     pub fn ggml_backend_reg_by_name(name: *const ::std::os::raw::c_char) -> ggml_backend_reg_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_count"]
     pub fn ggml_backend_dev_count() -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_get"]
     pub fn ggml_backend_dev_get(index: usize) -> ggml_backend_dev_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_by_name"]
     pub fn ggml_backend_dev_by_name(name: *const ::std::os::raw::c_char) -> ggml_backend_dev_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_dev_by_type"]
     pub fn ggml_backend_dev_by_type(type_: ggml_backend_dev_type) -> ggml_backend_dev_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_init_by_name"]
     pub fn ggml_backend_init_by_name(
         name: *const ::std::os::raw::c_char,
         params: *const ::std::os::raw::c_char,
     ) -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_init_by_type"]
     pub fn ggml_backend_init_by_type(
         type_: ggml_backend_dev_type,
         params: *const ::std::os::raw::c_char,
     ) -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_init_best"]
     pub fn ggml_backend_init_best() -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_load"]
     pub fn ggml_backend_load(path: *const ::std::os::raw::c_char) -> ggml_backend_reg_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_unload"]
     pub fn ggml_backend_unload(reg: ggml_backend_reg_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_load_all"]
     pub fn ggml_backend_load_all();
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_load_all_from_path"]
     pub fn ggml_backend_load_all_from_path(dir_path: *const ::std::os::raw::c_char);
 }
 #[repr(C)]
@@ -3367,6 +3850,7 @@ pub type ggml_backend_sched_realloc_callback = ::std::option::Option<
     ),
 >;
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_new"]
     pub fn ggml_backend_sched_new(
         backends: *mut ggml_backend_t,
         bufts: *mut ggml_backend_buffer_type_t,
@@ -3377,9 +3861,11 @@ extern "C" {
     ) -> ggml_backend_sched_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_free"]
     pub fn ggml_backend_sched_free(sched: ggml_backend_sched_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_reserve_size"]
     pub fn ggml_backend_sched_reserve_size(
         sched: ggml_backend_sched_t,
         measure_graph: *mut ggml_cgraph,
@@ -3387,39 +3873,47 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_reserve"]
     pub fn ggml_backend_sched_reserve(
         sched: ggml_backend_sched_t,
         measure_graph: *mut ggml_cgraph,
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_n_backends"]
     pub fn ggml_backend_sched_get_n_backends(sched: ggml_backend_sched_t) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_backend"]
     pub fn ggml_backend_sched_get_backend(
         sched: ggml_backend_sched_t,
         i: ::std::os::raw::c_int,
     ) -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_n_splits"]
     pub fn ggml_backend_sched_get_n_splits(sched: ggml_backend_sched_t) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_n_copies"]
     pub fn ggml_backend_sched_get_n_copies(sched: ggml_backend_sched_t) -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_buffer_type"]
     pub fn ggml_backend_sched_get_buffer_type(
         sched: ggml_backend_sched_t,
         backend: ggml_backend_t,
     ) -> ggml_backend_buffer_type_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_buffer_size"]
     pub fn ggml_backend_sched_get_buffer_size(
         sched: ggml_backend_sched_t,
         backend: ggml_backend_t,
     ) -> usize;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_set_tensor_backend"]
     pub fn ggml_backend_sched_set_tensor_backend(
         sched: ggml_backend_sched_t,
         node: *mut ggml_tensor,
@@ -3427,39 +3921,47 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_get_tensor_backend"]
     pub fn ggml_backend_sched_get_tensor_backend(
         sched: ggml_backend_sched_t,
         node: *mut ggml_tensor,
     ) -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_split_graph"]
     pub fn ggml_backend_sched_split_graph(sched: ggml_backend_sched_t, graph: *mut ggml_cgraph);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_alloc_graph"]
     pub fn ggml_backend_sched_alloc_graph(
         sched: ggml_backend_sched_t,
         graph: *mut ggml_cgraph,
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_graph_compute"]
     pub fn ggml_backend_sched_graph_compute(
         sched: ggml_backend_sched_t,
         graph: *mut ggml_cgraph,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_graph_compute_async"]
     pub fn ggml_backend_sched_graph_compute_async(
         sched: ggml_backend_sched_t,
         graph: *mut ggml_cgraph,
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_synchronize"]
     pub fn ggml_backend_sched_synchronize(sched: ggml_backend_sched_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_reset"]
     pub fn ggml_backend_sched_reset(sched: ggml_backend_sched_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_set_eval_callback"]
     pub fn ggml_backend_sched_set_eval_callback(
         sched: ggml_backend_sched_t,
         callback: ggml_backend_sched_eval_callback,
@@ -3467,6 +3969,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_set_copy_callback"]
     pub fn ggml_backend_sched_set_copy_callback(
         sched: ggml_backend_sched_t,
         callback: ggml_backend_sched_copy_callback,
@@ -3474,6 +3977,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_sched_set_realloc_callback"]
     pub fn ggml_backend_sched_set_realloc_callback(
         sched: ggml_backend_sched_t,
         callback: ggml_backend_sched_realloc_callback,
@@ -3490,6 +3994,7 @@ pub const GGML_BACKEND_SPLIT_AXIS_NONE: ggml_backend_meta_split_axis = 98;
 pub const GGML_BACKEND_SPLIT_AXIS_UNKNOWN: ggml_backend_meta_split_axis = 99;
 pub type ggml_backend_meta_split_axis = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_backend_meta_split_axis_name"]
     pub fn ggml_backend_meta_split_axis_name(
         split_axis: ggml_backend_meta_split_axis,
     ) -> *const ::std::os::raw::c_char;
@@ -3509,6 +4014,7 @@ pub type ggml_backend_meta_get_split_state_t = ::std::option::Option<
     ) -> ggml_backend_meta_split_state,
 >;
 extern "C" {
+    #[link_name = "llama_ggml_backend_meta_device"]
     pub fn ggml_backend_meta_device(
         devs: *mut ggml_backend_dev_t,
         n_devs: usize,
@@ -3525,12 +4031,14 @@ pub struct ggml_backend_graph_copy {
     pub graph: *mut ggml_cgraph,
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_copy"]
     pub fn ggml_backend_graph_copy(
         backend: ggml_backend_t,
         graph: *mut ggml_cgraph,
     ) -> ggml_backend_graph_copy;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_graph_copy_free"]
     pub fn ggml_backend_graph_copy_free(copy: ggml_backend_graph_copy);
 }
 pub type ggml_backend_eval_callback = ::std::option::Option<
@@ -3542,6 +4050,7 @@ pub type ggml_backend_eval_callback = ::std::option::Option<
     ) -> bool,
 >;
 extern "C" {
+    #[link_name = "llama_ggml_backend_compare_graph_backend"]
     pub fn ggml_backend_compare_graph_backend(
         backend1: ggml_backend_t,
         backend2: ggml_backend_t,
@@ -3553,6 +4062,7 @@ extern "C" {
     ) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_tensor_alloc"]
     pub fn ggml_backend_tensor_alloc(
         buffer: ggml_backend_buffer_t,
         tensor: *mut ggml_tensor,
@@ -3560,15 +4070,18 @@ extern "C" {
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_view_init"]
     pub fn ggml_backend_view_init(tensor: *mut ggml_tensor) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_buffer_from_ptr"]
     pub fn ggml_backend_cpu_buffer_from_ptr(
         ptr: *mut ::std::os::raw::c_void,
         size: usize,
     ) -> ggml_backend_buffer_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_buffer_type"]
     pub fn ggml_backend_cpu_buffer_type() -> ggml_backend_buffer_type_t;
 }
 #[repr(C)]
@@ -3590,30 +4103,39 @@ pub const GGML_NUMA_STRATEGY_MIRROR: ggml_numa_strategy = 4;
 pub const GGML_NUMA_STRATEGY_COUNT: ggml_numa_strategy = 5;
 pub type ggml_numa_strategy = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_numa_init"]
     pub fn ggml_numa_init(numa: ggml_numa_strategy);
 }
 extern "C" {
+    #[link_name = "llama_ggml_is_numa"]
     pub fn ggml_is_numa() -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_i32"]
     pub fn ggml_new_i32(ctx: *mut ggml_context, value: i32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_new_f32"]
     pub fn ggml_new_f32(ctx: *mut ggml_context, value: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_i32"]
     pub fn ggml_set_i32(tensor: *mut ggml_tensor, value: i32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_f32"]
     pub fn ggml_set_f32(tensor: *mut ggml_tensor, value: f32) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_i32_1d"]
     pub fn ggml_get_i32_1d(tensor: *const ggml_tensor, i: ::std::os::raw::c_int) -> i32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_i32_1d"]
     pub fn ggml_set_i32_1d(tensor: *const ggml_tensor, i: ::std::os::raw::c_int, value: i32);
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_i32_nd"]
     pub fn ggml_get_i32_nd(
         tensor: *const ggml_tensor,
         i0: ::std::os::raw::c_int,
@@ -3623,6 +4145,7 @@ extern "C" {
     ) -> i32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_i32_nd"]
     pub fn ggml_set_i32_nd(
         tensor: *const ggml_tensor,
         i0: ::std::os::raw::c_int,
@@ -3633,12 +4156,15 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_f32_1d"]
     pub fn ggml_get_f32_1d(tensor: *const ggml_tensor, i: ::std::os::raw::c_int) -> f32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_f32_1d"]
     pub fn ggml_set_f32_1d(tensor: *const ggml_tensor, i: ::std::os::raw::c_int, value: f32);
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_f32_nd"]
     pub fn ggml_get_f32_nd(
         tensor: *const ggml_tensor,
         i0: ::std::os::raw::c_int,
@@ -3648,6 +4174,7 @@ extern "C" {
     ) -> f32;
 }
 extern "C" {
+    #[link_name = "llama_ggml_set_f32_nd"]
     pub fn ggml_set_f32_nd(
         tensor: *const ggml_tensor,
         i0: ::std::os::raw::c_int,
@@ -3658,22 +4185,28 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_new"]
     pub fn ggml_threadpool_new(params: *mut ggml_threadpool_params) -> *mut ggml_threadpool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_free"]
     pub fn ggml_threadpool_free(threadpool: *mut ggml_threadpool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_get_n_threads"]
     pub fn ggml_threadpool_get_n_threads(threadpool: *mut ggml_threadpool)
         -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_pause"]
     pub fn ggml_threadpool_pause(threadpool: *mut ggml_threadpool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_threadpool_resume"]
     pub fn ggml_threadpool_resume(threadpool: *mut ggml_threadpool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_plan"]
     pub fn ggml_graph_plan(
         cgraph: *const ggml_cgraph,
         n_threads: ::std::os::raw::c_int,
@@ -3681,9 +4214,11 @@ extern "C" {
     ) -> ggml_cplan;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_compute"]
     pub fn ggml_graph_compute(cgraph: *mut ggml_cgraph, cplan: *mut ggml_cplan) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_graph_compute_with_ctx"]
     pub fn ggml_graph_compute_with_ctx(
         ctx: *mut ggml_context,
         cgraph: *mut ggml_cgraph,
@@ -3691,87 +4226,115 @@ extern "C" {
     ) -> ggml_status;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_sse3"]
     pub fn ggml_cpu_has_sse3() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_ssse3"]
     pub fn ggml_cpu_has_ssse3() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx"]
     pub fn ggml_cpu_has_avx() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx_vnni"]
     pub fn ggml_cpu_has_avx_vnni() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx2"]
     pub fn ggml_cpu_has_avx2() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_bmi2"]
     pub fn ggml_cpu_has_bmi2() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_f16c"]
     pub fn ggml_cpu_has_f16c() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_fma"]
     pub fn ggml_cpu_has_fma() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx512"]
     pub fn ggml_cpu_has_avx512() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx512_vbmi"]
     pub fn ggml_cpu_has_avx512_vbmi() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx512_vnni"]
     pub fn ggml_cpu_has_avx512_vnni() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_avx512_bf16"]
     pub fn ggml_cpu_has_avx512_bf16() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_amx_int8"]
     pub fn ggml_cpu_has_amx_int8() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_neon"]
     pub fn ggml_cpu_has_neon() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_arm_fma"]
     pub fn ggml_cpu_has_arm_fma() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_fp16_va"]
     pub fn ggml_cpu_has_fp16_va() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_dotprod"]
     pub fn ggml_cpu_has_dotprod() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_matmul_int8"]
     pub fn ggml_cpu_has_matmul_int8() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_sve"]
     pub fn ggml_cpu_has_sve() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_get_sve_cnt"]
     pub fn ggml_cpu_get_sve_cnt() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_sme"]
     pub fn ggml_cpu_has_sme() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_sme2"]
     pub fn ggml_cpu_has_sme2() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_riscv_v"]
     pub fn ggml_cpu_has_riscv_v() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_get_rvv_vlen"]
     pub fn ggml_cpu_get_rvv_vlen() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_vsx"]
     pub fn ggml_cpu_has_vsx() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_vxe"]
     pub fn ggml_cpu_has_vxe() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_wasm_simd"]
     pub fn ggml_cpu_has_wasm_simd() -> ::std::os::raw::c_int;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_has_llamafile"]
     pub fn ggml_cpu_has_llamafile() -> ::std::os::raw::c_int;
 }
 pub type ggml_vec_dot_t = ::std::option::Option<
@@ -3795,30 +4358,37 @@ pub struct ggml_type_traits_cpu {
     pub nrows: i64,
 }
 extern "C" {
+    #[link_name = "llama_ggml_get_type_traits_cpu"]
     pub fn ggml_get_type_traits_cpu(type_: ggml_type) -> *const ggml_type_traits_cpu;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_init"]
     pub fn ggml_cpu_init();
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_init"]
     pub fn ggml_backend_cpu_init() -> ggml_backend_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_is_cpu"]
     pub fn ggml_backend_is_cpu(backend: ggml_backend_t) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_set_n_threads"]
     pub fn ggml_backend_cpu_set_n_threads(
         backend_cpu: ggml_backend_t,
         n_threads: ::std::os::raw::c_int,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_set_threadpool"]
     pub fn ggml_backend_cpu_set_threadpool(
         backend_cpu: ggml_backend_t,
         threadpool: ggml_threadpool_t,
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_set_abort_callback"]
     pub fn ggml_backend_cpu_set_abort_callback(
         backend_cpu: ggml_backend_t,
         abort_callback: ggml_abort_callback,
@@ -3826,27 +4396,35 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_set_use_ref"]
     pub fn ggml_backend_cpu_set_use_ref(backend_cpu: ggml_backend_t, use_ref: bool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_backend_cpu_reg"]
     pub fn ggml_backend_cpu_reg() -> ggml_backend_reg_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_fp32_to_fp32"]
     pub fn ggml_cpu_fp32_to_fp32(arg1: *const f32, arg2: *mut f32, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_fp32_to_i32"]
     pub fn ggml_cpu_fp32_to_i32(arg1: *const f32, arg2: *mut i32, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_fp32_to_fp16"]
     pub fn ggml_cpu_fp32_to_fp16(arg1: *const f32, arg2: *mut ggml_fp16_t, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_fp16_to_fp32"]
     pub fn ggml_cpu_fp16_to_fp32(arg1: *const ggml_fp16_t, arg2: *mut f32, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_fp32_to_bf16"]
     pub fn ggml_cpu_fp32_to_bf16(arg1: *const f32, arg2: *mut ggml_bf16_t, arg3: i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_cpu_bf16_to_fp32"]
     pub fn ggml_cpu_bf16_to_fp32(arg1: *const ggml_bf16_t, arg2: *mut f32, arg3: i64);
 }
 #[repr(C)]
@@ -3873,6 +4451,7 @@ pub const GGML_OPT_LOSS_TYPE_CROSS_ENTROPY: ggml_opt_loss_type = 2;
 pub const GGML_OPT_LOSS_TYPE_MEAN_SQUARED_ERROR: ggml_opt_loss_type = 3;
 pub type ggml_opt_loss_type = UnsignedEnum;
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_init"]
     pub fn ggml_opt_dataset_init(
         type_data: ggml_type,
         type_label: ggml_type,
@@ -3883,18 +4462,23 @@ extern "C" {
     ) -> ggml_opt_dataset_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_free"]
     pub fn ggml_opt_dataset_free(dataset: ggml_opt_dataset_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_ndata"]
     pub fn ggml_opt_dataset_ndata(dataset: ggml_opt_dataset_t) -> i64;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_data"]
     pub fn ggml_opt_dataset_data(dataset: ggml_opt_dataset_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_labels"]
     pub fn ggml_opt_dataset_labels(dataset: ggml_opt_dataset_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_shuffle"]
     pub fn ggml_opt_dataset_shuffle(
         opt_ctx: ggml_opt_context_t,
         dataset: ggml_opt_dataset_t,
@@ -3902,6 +4486,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_get_batch"]
     pub fn ggml_opt_dataset_get_batch(
         dataset: ggml_opt_dataset_t,
         data_batch: *mut ggml_tensor,
@@ -3910,6 +4495,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_dataset_get_batch_host"]
     pub fn ggml_opt_dataset_get_batch_host(
         dataset: ggml_opt_dataset_t,
         data_batch: *mut ::std::os::raw::c_void,
@@ -3951,11 +4537,13 @@ pub type ggml_opt_get_optimizer_params = ::std::option::Option<
     unsafe extern "C" fn(userdata: *mut ::std::os::raw::c_void) -> ggml_opt_optimizer_params,
 >;
 extern "C" {
+    #[link_name = "llama_ggml_opt_get_default_optimizer_params"]
     pub fn ggml_opt_get_default_optimizer_params(
         userdata: *mut ::std::os::raw::c_void,
     ) -> ggml_opt_optimizer_params;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_get_constant_optimizer_params"]
     pub fn ggml_opt_get_constant_optimizer_params(
         userdata: *mut ::std::os::raw::c_void,
     ) -> ggml_opt_optimizer_params;
@@ -3975,75 +4563,97 @@ pub struct ggml_opt_params {
     pub optimizer: ggml_opt_optimizer_type,
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_default_params"]
     pub fn ggml_opt_default_params(
         backend_sched: ggml_backend_sched_t,
         loss_type: ggml_opt_loss_type,
     ) -> ggml_opt_params;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_init"]
     pub fn ggml_opt_init(params: ggml_opt_params) -> ggml_opt_context_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_free"]
     pub fn ggml_opt_free(opt_ctx: ggml_opt_context_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_reset"]
     pub fn ggml_opt_reset(opt_ctx: ggml_opt_context_t, optimizer: bool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_static_graphs"]
     pub fn ggml_opt_static_graphs(opt_ctx: ggml_opt_context_t) -> bool;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_inputs"]
     pub fn ggml_opt_inputs(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_outputs"]
     pub fn ggml_opt_outputs(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_labels"]
     pub fn ggml_opt_labels(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_loss"]
     pub fn ggml_opt_loss(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_pred"]
     pub fn ggml_opt_pred(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_ncorrect"]
     pub fn ggml_opt_ncorrect(opt_ctx: ggml_opt_context_t) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_grad_acc"]
     pub fn ggml_opt_grad_acc(
         opt_ctx: ggml_opt_context_t,
         node: *mut ggml_tensor,
     ) -> *mut ggml_tensor;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_context_optimizer_type"]
     pub fn ggml_opt_context_optimizer_type(arg1: ggml_opt_context_t) -> ggml_opt_optimizer_type;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_optimizer_name"]
     pub fn ggml_opt_optimizer_name(arg1: ggml_opt_optimizer_type) -> *const ::std::os::raw::c_char;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_init"]
     pub fn ggml_opt_result_init() -> ggml_opt_result_t;
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_free"]
     pub fn ggml_opt_result_free(result: ggml_opt_result_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_reset"]
     pub fn ggml_opt_result_reset(result: ggml_opt_result_t);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_ndata"]
     pub fn ggml_opt_result_ndata(result: ggml_opt_result_t, ndata: *mut i64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_loss"]
     pub fn ggml_opt_result_loss(result: ggml_opt_result_t, loss: *mut f64, unc: *mut f64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_pred"]
     pub fn ggml_opt_result_pred(result: ggml_opt_result_t, pred: *mut i32);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_result_accuracy"]
     pub fn ggml_opt_result_accuracy(result: ggml_opt_result_t, accuracy: *mut f64, unc: *mut f64);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_prepare_alloc"]
     pub fn ggml_opt_prepare_alloc(
         opt_ctx: ggml_opt_context_t,
         ctx_compute: *mut ggml_context,
@@ -4053,9 +4663,11 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_alloc"]
     pub fn ggml_opt_alloc(opt_ctx: ggml_opt_context_t, backward: bool);
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_eval"]
     pub fn ggml_opt_eval(opt_ctx: ggml_opt_context_t, result: ggml_opt_result_t);
 }
 pub type ggml_opt_epoch_callback = ::std::option::Option<
@@ -4070,6 +4682,7 @@ pub type ggml_opt_epoch_callback = ::std::option::Option<
     ),
 >;
 extern "C" {
+    #[link_name = "llama_ggml_opt_epoch"]
     pub fn ggml_opt_epoch(
         opt_ctx: ggml_opt_context_t,
         dataset: ggml_opt_dataset_t,
@@ -4081,6 +4694,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_epoch_callback_progress_bar"]
     pub fn ggml_opt_epoch_callback_progress_bar(
         train: bool,
         opt_ctx: ggml_opt_context_t,
@@ -4092,6 +4706,7 @@ extern "C" {
     );
 }
 extern "C" {
+    #[link_name = "llama_ggml_opt_fit"]
     pub fn ggml_opt_fit(
         backend_sched: ggml_backend_sched_t,
         ctx_compute: *mut ggml_context,

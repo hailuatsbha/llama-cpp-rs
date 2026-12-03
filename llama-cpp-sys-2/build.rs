@@ -8,6 +8,9 @@ use cmake::Config;
 use glob::glob;
 use walkdir::DirEntry;
 
+#[path = "ggml_namespace.rs"]
+mod ggml_namespace;
+
 enum WindowsVariant {
     Msvc,
     Other,
@@ -1169,6 +1172,7 @@ fn main() {
     }
 
     // MTMD depends on the hashing functionality.
+    let mut ggml_ns_extra_libs: Vec<PathBuf> = Vec::new();
     if cfg!(feature = "mtmd") && !build_shared_libs {
         let dir = build_dir
             .join("build")
@@ -1183,12 +1187,22 @@ fn main() {
         );
 
         let lib = &vendor_hash_libs[0];
+        ggml_ns_extra_libs.push(lib.clone());
         println!(
             "cargo:rustc-link-search=native={}",
             lib.parent().unwrap().display()
         );
         println!("cargo:rustc-link-lib=static={}", lib_name(lib));
     }
+
+    // GGML namespace transformation (Windows/MSVC) — see GGML-NAMESPACE.md.
+    // Renames every ggml-owned external symbol of the built static libraries
+    // with the `llama_` prefix and gives the ggml-family libraries unique
+    // file names, so a second GGML-bearing static library (whisper.cpp) can
+    // coexist in one binary. Must run before the link lines below are
+    // emitted (it renames the ggml-family library files) and is verified
+    // fail-loud before rustc links.
+    ggml_namespace::transform(&out_dir, &target_triple, &ggml_ns_extra_libs);
 
     // Link libraries
     let llama_libs_kind = if build_shared_libs

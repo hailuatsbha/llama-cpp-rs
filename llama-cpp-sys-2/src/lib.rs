@@ -49,6 +49,7 @@ pub(crate) type SignedEnum = std::os::raw::c_schar;
 pub(crate) type SignedEnum = std::os::raw::c_int;
 
 extern "C" {
+    #[link_name = "llama_ggml_abort"]
     pub fn ggml_abort(
         file: *const std::os::raw::c_char,
         line: std::os::raw::c_int,
